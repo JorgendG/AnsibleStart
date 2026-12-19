@@ -12,7 +12,7 @@
         generation: 2
         memory: "{{ item.memory }}"
         diskpath: "{{ item.diskpath }}"
-        network_switch: External
+        network_switch: "{{ item.network_switch }}"
         cpu: "{{ item.cpu }}"
         state: present
       register: vmcreated

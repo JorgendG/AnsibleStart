@@ -1,0 +1,61 @@
+---
+- name: List VMs
+  hosts:
+    - proxmox
+  vars_files:
+    - vms.yml
+  gather_facts: no
+  tasks:
+    - name: Create new VM with one network interface, three virto hard disk, 2 cores, and 1 vcpu
+      community.proxmox.proxmox_kvm:
+        api_host: "{{ api_host }}"
+        api_user: "{{ api_user }}"
+        api_token_id: "{{ api_token_id }}"
+        api_token_secret: "{{ api_token_secret }}"
+        name: "{{ item.name }}"
+        node: "{{ node }}"
+        bios: ovmf
+        cpu: host
+        memory: "{{ item.memory }}"
+        machine: "pc-q35-8.1"
+        net:
+          net0: "virtio,bridge=vmbr0"
+        scsihw: "virtio-scsi-single"
+        scsi:
+          scsi0: "{{ item.storage }}:127"
+        tpmstate0:
+          storage: "{{ item.storage }}"
+        efidisk0:
+          storage: "{{ item.storage }}"
+          efitype: "4m"
+          pre_enrolled_keys: true
+          format: raw
+        cores: "{{ item.cores }}"
+        rng0:
+          "/dev/urandom"
+      delegate_to: 127.0.0.1
+      with_items: "{{vms}}"
+      register: createvm
+
+    - name: Start VM
+      community.proxmox.proxmox_kvm:
+        api_host: "{{ api_host }}"
+        api_user: "{{ api_user }}"
+        api_token_id: "{{ api_token_id }}"
+        api_token_secret: "{{ api_token_secret }}"
+        vmid: "{{ item.vmid }}"
+        node: "{{ node }}"
+        state: started
+      with_items: "{{ hostvars[inventory_hostname]['createvm']['results'] }}"
+      when: item.changed == true
+      delegate_to: 127.0.0.1
+
+    - name: WDS Registration
+      delegate_to: wds02
+      win_wds_reservation:
+        name: "{{ item.item.name }}"
+        macaddress: "{{ item.item.mac.net0 }}"
+        unattend: "{{ item.item.unattend }}"
+        state: present
+      with_items: "{{ hostvars[inventory_hostname]['createvm']['results'] }}"
+      when: item.changed == true

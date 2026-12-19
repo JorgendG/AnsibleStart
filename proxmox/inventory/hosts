@@ -1,2 +1,5 @@
 [proxmox]
 pve ansible_connection=ssh ansible_user=root
+
+[wdsserver]
+wds02 ansible_host=wds02

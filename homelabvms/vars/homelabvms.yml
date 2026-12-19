@@ -63,29 +63,20 @@ vms:
   #   network_switch: External
   #   role: member
 
-  - name: ca03
-    cpu: 2
-    memory: 4096MB
-    diskpath: c:\vhdx\ca03.vhdx
-    unattend: install2022.xml
-    vmhost: hyperdrive
-    network_switch: External
-    role: member
-
   - name: web01
     cpu: 2
-    memory: 4096MB
+    memory: 8192MB
     diskpath: c:\vhdx\web01.vhdx
     unattend: install2022.xml
     vmhost: hyperdrive
-    network_switch: External
+    network_switch: "VLAN-Switch"
     role: webserver
 
-  - name: web02
-    cpu: 2
-    memory: 4096MB
-    diskpath: c:\vhdx\web02.vhdx
-    unattend: install2022.xml
-    vmhost: hyperdrive
-    network_switch: External
-    role: webserver
+  # - name: web02
+  #   cpu: 2
+  #   memory: 4096MB
+  #   diskpath: c:\vhdx\web02.vhdx
+  #   unattend: install2022.xml
+  #   vmhost: hyperdrive
+  #   network_switch: External
+  #   role: webserver

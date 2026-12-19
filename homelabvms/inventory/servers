@@ -1,7 +1,7 @@
 
 [hypervisor]
 hyperdrive ansible_host=hyperdrive
-nuc12 ansible_host=192.168.1.97 ansible_user=hypervadmin
+nuc12 ansible_host=192.168.1.140 ansible_user=hypervadmin
 
 [wdsserver]
 wds01 ansible_host=wds01
@@ -27,10 +27,6 @@ ca03 ansible_host=ca03
 
 [caroot]
 rootca ansible_host=rootca
-
-[ivanti]
-ivanti01 ansible_host=ivanti01
-ivanti02 ansible_host=ivanti02
 
 [webservers]
 web01 ansible_host=web01
