@@ -9,6 +9,7 @@
     - name: Create new VM with one network interface, three virto hard disk, 2 cores, and 1 vcpu
       community.proxmox.proxmox_kvm:
         api_host: "{{ api_host }}"
+        api_port: "{{ api_port }}"
         api_user: "{{ api_user }}"
         api_token_id: "{{ api_token_id }}"
         api_token_secret: "{{ api_token_secret }}"
@@ -40,6 +41,7 @@
     - name: Start VM
       community.proxmox.proxmox_kvm:
         api_host: "{{ api_host }}"
+        api_port: "{{ api_port }}"
         api_user: "{{ api_user }}"
         api_token_id: "{{ api_token_id }}"
         api_token_secret: "{{ api_token_secret }}"

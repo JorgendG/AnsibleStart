@@ -9,6 +9,7 @@
     - name: List all existing virtual machines on all nodes
       community.proxmox.proxmox_vm_info:
         api_host: "{{ api_host }}"
+        api_port: "{{ api_port }}"
         api_user: "{{ api_user }}"
         api_token_id: "{{ api_token_id }}"
         api_token_secret: "{{ api_token_secret }}"
