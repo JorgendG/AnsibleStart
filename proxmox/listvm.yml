@@ -13,6 +13,7 @@
         api_user: "{{ api_user }}"
         api_token_id: "{{ api_token_id }}"
         api_token_secret: "{{ api_token_secret }}"
+        validate_certs: false
         type: qemu
         node: "{{ node }}"
         config: current
