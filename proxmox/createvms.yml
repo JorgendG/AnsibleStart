@@ -13,6 +13,7 @@
         api_user: "{{ api_user }}"
         api_token_id: "{{ api_token_id }}"
         api_token_secret: "{{ api_token_secret }}"
+        validate_certs: false
         name: "{{ item.name }}"
         node: "{{ node }}"
         bios: ovmf
@@ -45,6 +46,7 @@
         api_user: "{{ api_user }}"
         api_token_id: "{{ api_token_id }}"
         api_token_secret: "{{ api_token_secret }}"
+        validate_certs: false
         vmid: "{{ item.vmid }}"
         node: "{{ node }}"
         state: started
